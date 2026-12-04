@@ -1,8 +1,8 @@
 {
-  "product": "Venium",
-  "latest": "1.0.0",
-  "min_supported": "1.0.0",
-  "released_utc": "2026-12-04T00:00:00Z",
+  "latest": "1.1.0",
+  "min_supported": "1.1.0",
   "url": "https://venium-protector.github.io",
-  "notes": "Initial Venium v1.0.0 release with Morph/V-Core/Obsidian tiers, native Rust GUI, C/C++ & Rust SDK, and .configvnm v1."
+  "notes": "Venium v1.1.0",
+  "published_utc": 1796366102,
+  "sig": "490ad8a2148b1e98680b5f16b9517d61828a249cd974db0f8c804c454a71b0cf01a7b0339f9a68b42bb03322f12db00e8d0ecab8bf1938c6825b815f917de407"
 }
