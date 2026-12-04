@@ -154,7 +154,7 @@
           <span class="pill">Windows PE x86 / x64</span>
           <span class="pill">Single-EXE · 0 RWX</span>
           <span class="pill">C / C++ &amp; Rust SDK</span>
-          <span class="pill">v1.0.0</span>
+          <span class="pill">v1.1.0</span>
         </div>
         <h1>Engineered Binary Protection<br />for Native Windows Software</h1>
         <p>Venium shields x86 and x64 executables with instruction-level mutation, per-build randomized bytecode virtualization, authenticated string vaults, and runtime integrity verification.</p>
@@ -271,14 +271,13 @@ fn main() {
         <pre id="code-cpp" class="hidden">#include "venium.h"
 #include &lt;cstring&gt;
 
-int verify_token(const char *input) {
-    VN_BEGIN_OBSIDIAN("verify_token");
-    const char *secret = vn_str_reveal_a("VENIUM_SECRET");
-    int ok = (std::strcmp(input, secret) == 0);
-    vn_str_free(secret);
-    VN_END();
-    return ok;
-}</pre>
+VN_PROTECTED_FN(vn::Mode::Shield, bool) verify_token(const char *input) {
+    if (!VN_GUARD())
+        return false;
+    auto expected = VN_STR_SCOPED("VENIUM_SECRET_KEY");
+    return std::strcmp(input, expected.c_str()) == 0;
+}
+VN_SHIELD(verify_token);</pre>
       </div>
     </section>
 

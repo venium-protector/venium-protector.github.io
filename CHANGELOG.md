@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.1.0 (2026-12-04)
+
+- **Activation & Signed Updates:** Added full offline `venium.lic` activation gate and Ed25519-signed forced-update enforcement via `version.json`.
+- **Native GUI & UX:** Enabled clipboard shortcuts (`Ctrl+C/V/X/A`) and clickable update download links in `Venium.exe`, plus streamlined customer license dialog.
+- **Runtime & Binary Hardening:** Enforced `/DEPENDENTLOADFLAG:0x800` DLL search-order lockout, removed static `bcrypt.dll` imports, hardened HWID generation, and added cryptographic license tier enforcement (`Personal` / `Commercial` / `Ultimate` Driver Pack).
+- **Concurrency & Stability:** Added cross-process mutex and truncation tamper checks for parallel CLI packing.
+
 ## v1.0.0 (2026-12-04)
 
 - **Protection Engine:** Morph, V-Core, and Obsidian protection modes for native Windows x86/x64 PE binaries.

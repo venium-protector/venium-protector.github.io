@@ -7,7 +7,7 @@
     <a href="https://github.com/venium-protector/venium-sdk"><img src="https://img.shields.io/badge/SDK-C%20%7C%20C%2B%2B%20%7C%20Rust-0f766e?style=flat-square" alt="SDK" /></a>
     <img src="https://img.shields.io/badge/Platform-Windows%20x86%20%7C%20x64-1f2937?style=flat-square" alt="Platform" />
     <img src="https://img.shields.io/badge/Output-Single--EXE%20%7C%200%20RWX-3730a3?style=flat-square" alt="Single-EXE" />
-    <img src="https://img.shields.io/badge/Version-v1.0.0-065f46?style=flat-square" alt="Version" />
+    <img src="https://img.shields.io/badge/Version-v1.1.0-065f46?style=flat-square" alt="Version" />
   </p>
 </div>
 
@@ -170,15 +170,15 @@ fn main() {
 ### C / C++ (`venium.h`)
 ```cpp
 #include "venium.h"
+#include <cstring>
 
-int verify_token(const char *input) {
-    VN_BEGIN_OBSIDIAN("verify_token");
-    const char *expected = vn_str_reveal_a("VENIUM_SECRET_KEY");
-    int ok = (strcmp(input, expected) == 0);
-    vn_str_free(expected);
-    VN_END();
-    return ok;
+VN_PROTECTED_FN(vn::Mode::Shield, bool) verify_token(const char *input) {
+    if (!VN_GUARD())
+        return false;
+    auto expected = VN_STR_SCOPED("VENIUM_SECRET_KEY");
+    return std::strcmp(input, expected.c_str()) == 0;
 }
+VN_SHIELD(verify_token);
 ```
 
 ---
@@ -217,5 +217,6 @@ venium-cli.exe MyApp.exe.configvnm
 
 ## Latest Version & Updates
 
-- **v1.0.0 (2026-12-04)** — Initial release: Morph / V-Core / Obsidian protection tiers, Wave R4 anti-emulation hardening, native Rust GUI with Shield Pipeline, official C/C++ & Rust SDKs, and `.configvnm` v1 format.
+- **v1.1.0 (2026-12-04)** — Full Activation Gate, Ed25519-signed update verification (`version.json`), native GUI clipboard & link support, `/DEPENDENTLOADFLAG:0x800` DLL search-order hardening, and cryptographic license tier enforcement.
+- **v1.0.0 (2026-12-04)** — Initial release: Morph / V-Core / Obsidian protection tiers, anti-emulation hardening, native Rust GUI with Shield Pipeline, official C/C++ & Rust SDKs, and `.configvnm` v1 format.
 - Machine-readable update feed: [`version.json`](./version.json) · Full history: [`CHANGELOG.md`](./CHANGELOG.md) · Security: [`SECURITY.md`](./SECURITY.md)
