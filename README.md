@@ -87,10 +87,10 @@ Official website & interactive documentation: **[https://venium-protector.github
 ## Decompiler Preview
 
 <p align="center"><strong>Before (Native x64 C Pseudocode)</strong></p>
-<p align="center"><img src="./assets/previews/ida-f5-before.png" alt="Decompiler Before" width="760" /></p>
+<p align="center"><img src="./assets/previews/decompiler-before.png" alt="Decompiler Before" width="760" /></p>
 
 <p align="center"><strong>After (Obsidian Virtualization — Decompiler Defeated)</strong></p>
-<p align="center"><img src="./assets/previews/ida-f5-after.png" alt="Decompiler After Obsidian" width="760" /></p>
+<p align="center"><img src="./assets/previews/decompiler-after.png" alt="Decompiler After Obsidian" width="760" /></p>
 
 ---
 
@@ -99,13 +99,13 @@ Official website & interactive documentation: **[https://venium-protector.github
 Original function instructions are lifted into per-build randomized V-Core bytecode and replaced with a thin entry thunk jumping into a randomized section (e.g. `.nqcAF`) guarded by anti-disassembly traps.
 
 <p align="center"><strong>Before</strong></p>
-<p align="center"><img src="./assets/previews/ida-obsidian-before.png" alt="Obsidian Graph Before" width="820" /></p>
+<p align="center"><img src="./assets/previews/obsidian-before.png" alt="Obsidian Graph Before" width="820" /></p>
 
 <p align="center"><strong>After (Function Body Erased -> V-Core Thunk)</strong></p>
-<p align="center"><img src="./assets/previews/ida-obsidian-after.png" alt="Obsidian Graph After" width="680" /></p>
+<p align="center"><img src="./assets/previews/obsidian-after.png" alt="Obsidian Graph After" width="680" /></p>
 
 <p align="center"><strong>V-Core Entry Inside Randomized Section (<code>.nqcAF</code>)</strong></p>
-<p align="center"><img src="./assets/previews/ida-obsidian-stub-after.png" alt="Obsidian V-Core Entry" width="880" /></p>
+<p align="center"><img src="./assets/previews/obsidian-vcore-entry.png" alt="Obsidian V-Core Entry" width="880" /></p>
 
 ---
 
@@ -114,10 +114,10 @@ Original function instructions are lifted into per-build randomized V-Core bytec
 Mutates instruction streams, inserts dead-register noise, and splits basic blocks while maintaining near-native execution performance.
 
 <p align="center"><strong>Before</strong></p>
-<p align="center"><img src="./assets/previews/ida-morph-before.png" alt="Morph Before" width="820" /></p>
+<p align="center"><img src="./assets/previews/morph-before.png" alt="Morph Before" width="820" /></p>
 
 <p align="center"><strong>After (Morph)</strong></p>
-<p align="center"><img src="./assets/previews/ida-morph-after.png" alt="Morph After" width="820" /></p>
+<p align="center"><img src="./assets/previews/morph-after.png" alt="Morph After" width="820" /></p>
 
 ---
 
@@ -126,10 +126,10 @@ Mutates instruction streams, inserts dead-register noise, and splits basic block
 Every protected PE strips all debug directories, removes standard `.text`/`.rdata`/`.data` names using per-build randomized section names (`.random`), and enforces strict `W^X` (`0` RWX sections).
 
 <p align="center"><strong>Before (Standard MSVC PE)</strong></p>
-<p align="center"><img src="./assets/previews/ida-segments-before.png" alt="Segments Before" width="880" /></p>
+<p align="center"><img src="./assets/previews/segments-before.png" alt="Segments Before" width="880" /></p>
 
 <p align="center"><strong>After (Venium Shielded PE — <code>.random</code>, 0 RWX)</strong></p>
-<p align="center"><img src="./assets/previews/ida-segments-after.png" alt="Segments After" width="880" /></p>
+<p align="center"><img src="./assets/previews/segments-after.png" alt="Segments After" width="880" /></p>
 
 ---
 
