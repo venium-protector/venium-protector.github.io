@@ -7,4 +7,4 @@ If you discover a security issue in Venium, its runtime loader, or its official 
 ## Release Integrity
 
 - Official Venium builds ship with stripped debug directories (`DebugDir = 0`), zero RWX sections, and deterministic SHA-256 manifests.
-- Always verify release metadata against `https://venium2026.github.io/version.json`.
+- Always verify release metadata against `https://venium-protector.github.io/version.json`.
