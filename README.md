@@ -3,7 +3,7 @@
   <h1>Venium</h1>
   <p><strong>Native Windows PE Protector · Morph Obfuscator · V-Core Virtualizer · Obsidian Shield</strong></p>
   <p>
-    <a href="https://venium-protector.github.io"><img src="https://img.shields.io/badge/Docs-venium-protector.github.io-111111?style=flat-square" alt="Website" /></a>
+    <a href="https://venium-protector.github.io"><img src="https://img.shields.io/badge/Docs-venium--protector.github.io-111111?style=flat-square" alt="Website" /></a>
     <a href="https://github.com/venium-protector/venium-sdk"><img src="https://img.shields.io/badge/SDK-C%20%7C%20C%2B%2B%20%7C%20Rust-0f766e?style=flat-square" alt="SDK" /></a>
     <a href="https://discord.gg/WHunyqKTQk"><img src="https://img.shields.io/badge/Discord-Join%20Updates-5865F2?style=flat-square" alt="Discord" /></a>
     <img src="https://img.shields.io/badge/Platform-Windows%20x86%20%7C%20x64-1f2937?style=flat-square" alt="Platform" />
