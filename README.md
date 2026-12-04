@@ -84,19 +84,17 @@ Official website & interactive documentation: **[https://venium-protector.github
 
 ---
 
-## 1. Hex-Rays 9.3 Decompiler (`F5`) Preview — Obsidian
-
-All screenshots below are captured directly from **IDA 9.3 Pro + Hex-Rays 9.3** on real native x64 binaries protected by Venium.
+## Decompiler Preview
 
 <p align="center"><strong>Before (Native x64 C Pseudocode)</strong></p>
-<p align="center"><img src="./assets/previews/ida-f5-before.png" alt="Hex-Rays Before" width="760" /></p>
+<p align="center"><img src="./assets/previews/ida-f5-before.png" alt="Decompiler Before" width="760" /></p>
 
 <p align="center"><strong>After (Obsidian Virtualization — Decompiler Defeated)</strong></p>
-<p align="center"><img src="./assets/previews/ida-f5-after.png" alt="Hex-Rays After Obsidian" width="760" /></p>
+<p align="center"><img src="./assets/previews/ida-f5-after.png" alt="Decompiler After Obsidian" width="760" /></p>
 
 ---
 
-## 2. Obsidian Virtualization Preview (Graph View & Randomized V-Core Entry)
+## Obsidian Virtualization Preview
 
 Original function instructions are lifted into per-build randomized V-Core bytecode and replaced with a thin entry thunk jumping into a randomized section (e.g. `.nqcAF`) guarded by anti-disassembly traps.
 
@@ -111,7 +109,7 @@ Original function instructions are lifted into per-build randomized V-Core bytec
 
 ---
 
-## 3. Morph Instruction Mutation Preview
+## Morph Obfuscation Preview
 
 Mutates instruction streams, inserts dead-register noise, and splits basic blocks while maintaining near-native execution performance.
 
@@ -123,7 +121,7 @@ Mutates instruction streams, inserts dead-register noise, and splits basic block
 
 ---
 
-## 4. PE Section Randomization & Strict W^X (`0 RWX`, `0 DebugDir`)
+## PE Section Randomization Preview
 
 Every protected PE strips all debug directories, removes standard `.text`/`.rdata`/`.data` names using per-build randomized section names (`.random`), and enforces strict `W^X` (`0` RWX sections).
 
@@ -135,7 +133,7 @@ Every protected PE strips all debug directories, removes standard `.text`/`.rdat
 
 ---
 
-## 5. Runtime Hardening & Anti-Emulation Matrix
+## Runtime Hardening
 
 | Protection Layer | Mechanism |
 | :--- | :--- |
@@ -147,7 +145,7 @@ Every protected PE strips all debug directories, removes standard `.text`/`.rdat
 
 ---
 
-## 6. Official SDKs (`C / C++` & `Rust`)
+## Official SDKs (`C / C++` & `Rust`)
 
 Public headers and the zero-dependency Rust crate are published in **[venium-protector/venium-sdk](https://github.com/venium-protector/venium-sdk)**.
 
@@ -185,7 +183,7 @@ int verify_token(const char *input) {
 
 ---
 
-## 7. Project Configuration (`.configvnm`) & CLI
+## Project Configuration (`.configvnm`) & CLI
 
 ```json
 {
