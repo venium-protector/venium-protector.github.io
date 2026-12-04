@@ -3,8 +3,8 @@
   <h1>Venium</h1>
   <p><strong>Native Windows PE Protector · Morph Obfuscator · V-Core Virtualizer · Obsidian Shield</strong></p>
   <p>
-    <a href="https://venium2026.github.io"><img src="https://img.shields.io/badge/Docs-venium2026.github.io-111111?style=flat-square" alt="Website" /></a>
-    <a href="https://github.com/Venium2026/venium-sdk"><img src="https://img.shields.io/badge/SDK-C%20%7C%20C%2B%2B%20%7C%20Rust-0f766e?style=flat-square" alt="SDK" /></a>
+    <a href="https://venium-protector.github.io"><img src="https://img.shields.io/badge/Docs-venium-protector.github.io-111111?style=flat-square" alt="Website" /></a>
+    <a href="https://github.com/venium-protector/venium-sdk"><img src="https://img.shields.io/badge/SDK-C%20%7C%20C%2B%2B%20%7C%20Rust-0f766e?style=flat-square" alt="SDK" /></a>
     <img src="https://img.shields.io/badge/Platform-Windows%20x86%20%7C%20x64-1f2937?style=flat-square" alt="Platform" />
     <img src="https://img.shields.io/badge/Output-Single--EXE%20%7C%200%20RWX-3730a3?style=flat-square" alt="Single-EXE" />
     <img src="https://img.shields.io/badge/Version-v1.0.0-065f46?style=flat-square" alt="Version" />
@@ -15,7 +15,7 @@
 
 ## Documentation
 
-Official website & interactive documentation: **[https://venium2026.github.io](https://venium2026.github.io)**
+Official website & interactive documentation: **[https://venium-protector.github.io](https://venium-protector.github.io)**
 
 ---
 
@@ -149,7 +149,7 @@ Every protected PE strips all debug directories, removes standard `.text`/`.rdat
 
 ## 6. Official SDKs (`C / C++` & `Rust`)
 
-Public headers and the zero-dependency Rust crate are published in **[Venium2026/venium-sdk](https://github.com/Venium2026/venium-sdk)**.
+Public headers and the zero-dependency Rust crate are published in **[venium-protector/venium-sdk](https://github.com/venium-protector/venium-sdk)**.
 
 ### Rust (`venium-sdk`)
 ```rust
