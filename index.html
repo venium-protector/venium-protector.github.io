@@ -119,6 +119,13 @@
       border-top: 1px solid var(--line); padding: 32px 0; font-size: 13px; color: var(--muted);
     }
     .foot { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+  
+    .preview-block { margin-bottom: 36px; }
+    .preview-block h3 { font-family: 'Chakra Petch', sans-serif; font-size: 20px; margin-bottom: 12px; }
+    .preview-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+    .shot { background: var(--wash); border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
+    .shot-cap { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: var(--muted); margin-bottom: 10px; }
+    .shot img { width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--line); display: block; background: #fff; }
   </style>
 </head>
 <body>
@@ -130,6 +137,7 @@
       </a>
       <nav class="nav-links">
         <a href="#tiers">Modes</a>
+        <a href="#previews">Previews</a>
         <a href="#hardening">Architecture</a>
         <a href="#sdk">SDK</a>
         <a href="#config">.configvnm</a>
@@ -177,6 +185,47 @@
             <span class="badge b-obsidian">OBSIDIAN</span>
             <h3>Maximum Shield</h3>
             <p>Combines Morph + V-Core + CodeVault encryption and dispatch integrity verification for licensing boundaries and core intellectual property.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+    <section id="previews">
+      <div class="container">
+        <div class="sec-kicker">IDA 9.3 Pro · Real Output</div>
+        <h2>Before &amp; After Visual Proof</h2>
+        <p class="sec-sub">Genuine captures from IDA 9.3 Pro and Hex-Rays 9.3 on native x64 binaries protected with Venium.</p>
+
+        <div class="preview-block">
+          <h3>1. Hex-Rays 9.3 Decompiler (F5) — Obsidian</h3>
+          <div class="preview-grid">
+            <div class="shot"><div class="shot-cap">BEFORE · Native x64 C Pseudocode</div><img src="./assets/previews/ida-f5-before.png" alt="F5 Before" /></div>
+            <div class="shot"><div class="shot-cap">AFTER · Obsidian VM (JUMPOUT)</div><img src="./assets/previews/ida-f5-after.png" alt="F5 After" /></div>
+          </div>
+        </div>
+
+        <div class="preview-block">
+          <h3>2. Obsidian Virtualization &amp; Randomized V-Core Entry</h3>
+          <div class="preview-grid">
+            <div class="shot"><div class="shot-cap">BEFORE · Original CFG</div><img src="./assets/previews/ida-obsidian-before.png" alt="Obsidian Before" /></div>
+            <div class="shot"><div class="shot-cap">AFTER · V-Core Entry in Randomized Section (.nqcAF)</div><img src="./assets/previews/ida-obsidian-stub-after.png" alt="Obsidian V-Core Stub" /></div>
+          </div>
+        </div>
+
+        <div class="preview-block">
+          <h3>3. Morph Instruction Mutation</h3>
+          <div class="preview-grid">
+            <div class="shot"><div class="shot-cap">BEFORE · Clean Native CFG</div><img src="./assets/previews/ida-morph-before.png" alt="Morph Before" /></div>
+            <div class="shot"><div class="shot-cap">AFTER · Mutated CFG &amp; Noise</div><img src="./assets/previews/ida-morph-after.png" alt="Morph After" /></div>
+          </div>
+        </div>
+
+        <div class="preview-block">
+          <h3>4. PE Section Randomization &amp; Strict 0 RWX</h3>
+          <div class="preview-grid">
+            <div class="shot"><div class="shot-cap">BEFORE · Standard MSVC PE Segments</div><img src="./assets/previews/ida-segments-before.png" alt="Segments Before" /></div>
+            <div class="shot"><div class="shot-cap">AFTER · Randomized Sections (.random), 0 RWX</div><img src="./assets/previews/ida-segments-after.png" alt="Segments After" /></div>
           </div>
         </div>
       </div>
