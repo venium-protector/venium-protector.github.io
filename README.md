@@ -1,40 +1,104 @@
 <div align="center">
-  <img src="./assets/venium-mark.png" alt="Venium" width="136" />
+  <img src="./assets/venium-mark.png" alt="Venium" width="144" />
   <h1>Venium</h1>
   <p><strong>Native Windows PE Protector · Morph Obfuscator · V-Core Virtualizer · Obsidian Shield</strong></p>
   <p>
-    <a href="https://venium2026.github.io"><img src="https://img.shields.io/badge/Website-venium2026.github.io-111111?style=flat-square" alt="Website" /></a>
+    <a href="https://venium2026.github.io"><img src="https://img.shields.io/badge/Docs-venium2026.github.io-111111?style=flat-square" alt="Website" /></a>
     <a href="https://github.com/Venium2026/venium-sdk"><img src="https://img.shields.io/badge/SDK-C%20%7C%20C%2B%2B%20%7C%20Rust-0f766e?style=flat-square" alt="SDK" /></a>
-    <img src="https://img.shields.io/badge/Targets-Windows%20PE%20x86%20%2F%20x64-1f2937?style=flat-square" alt="Targets" />
-    <img src="https://img.shields.io/badge/Config-.configvnm%20v1-3730a3?style=flat-square" alt="Config" />
+    <img src="https://img.shields.io/badge/Platform-Windows%20x86%20%7C%20x64-1f2937?style=flat-square" alt="Platform" />
+    <img src="https://img.shields.io/badge/Output-Single--EXE%20%7C%200%20RWX-3730a3?style=flat-square" alt="Single-EXE" />
+    <img src="https://img.shields.io/badge/Version-v1.0.0-065f46?style=flat-square" alt="Version" />
   </p>
 </div>
 
 ---
 
-## What is Venium?
+## Documentation
 
-**Venium** protects native Windows x86 and x64 executables and DLLs (`.exe`, `.dll`) by combining **instruction mutation**, **custom bytecode virtualization**, **authenticated string & payload encryption**, and **runtime integrity verification** into a self-contained **Single-EXE** output with zero external runtime DLLs.
-
-Official documentation website: **[venium2026.github.io](https://venium2026.github.io)**
+Official website & interactive documentation: **[https://venium2026.github.io](https://venium2026.github.io)**
 
 ---
 
-## Visual Previews (IDA 9.3 Pro · Before & After)
+## What is Venium?
 
-All screenshots below are captured directly from **IDA 9.3 Pro + Hex-Rays 9.3** on real x64 binaries protected by Venium.
+**Venium** is a native binary protection platform for Windows PE executables and libraries. It combines **instruction mutation (`Morph`)**, **per-build randomized bytecode virtualization (`V-Core`)**, **multi-layer CodeVault shielding (`Obsidian`)**, **authenticated string encryption**, and **runtime anti-tamper / anti-emulation watchdogs** into a clean, self-contained **Single-EXE** binary with zero external runtime DLLs.
 
-### 1. Hex-Rays 9.3 Decompiler (`F5`) — Obsidian Virtualization
+---
 
-<p align="center"><strong>Before</strong></p>
+## Supported Formats & Capabilities
+
+<table>
+  <thead>
+    <tr>
+      <th>Category</th>
+      <th>Target / Feature</th>
+      <th align="center">x86 (32-bit)</th>
+      <th align="center">x64 (64-bit)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>PE Binaries</strong></td>
+      <td>Windows Executable (<code>.exe</code>) &amp; Dynamic Library (<code>.dll</code>)</td>
+      <td align="center"><img src="https://img.shields.io/badge/Supported-brightgreen?style=flat-square" /></td>
+      <td align="center"><img src="https://img.shields.io/badge/Supported-brightgreen?style=flat-square" /></td>
+    </tr>
+    <tr>
+      <td><strong>Kernel Mode</strong></td>
+      <td>Windows Kernel Driver (<code>.sys</code>)</td>
+      <td align="center"><img src="https://img.shields.io/badge/Supported-brightgreen?style=flat-square" /></td>
+      <td align="center"><img src="https://img.shields.io/badge/Supported-brightgreen?style=flat-square" /></td>
+    </tr>
+    <tr>
+      <td><strong>Protection Modes</strong></td>
+      <td>Morph · V-Core · Obsidian (Morph + V-Core + CodeVault)</td>
+      <td align="center"><img src="https://img.shields.io/badge/Supported-brightgreen?style=flat-square" /></td>
+      <td align="center"><img src="https://img.shields.io/badge/Supported-brightgreen?style=flat-square" /></td>
+    </tr>
+    <tr>
+      <td><strong>PE Hygiene</strong></td>
+      <td>Pure Single-EXE · 0 RWX Sections · 0 DebugDir · <code>.random</code> Sections</td>
+      <td align="center"><img src="https://img.shields.io/badge/Supported-brightgreen?style=flat-square" /></td>
+      <td align="center"><img src="https://img.shields.io/badge/Supported-brightgreen?style=flat-square" /></td>
+    </tr>
+    <tr>
+      <td><strong>Runtime Hardening</strong></td>
+      <td>Anti-Debug · Anti-Emulator · Memory &amp; File Integrity · Import Shield</td>
+      <td align="center"><img src="https://img.shields.io/badge/Supported-brightgreen?style=flat-square" /></td>
+      <td align="center"><img src="https://img.shields.io/badge/Supported-brightgreen?style=flat-square" /></td>
+    </tr>
+    <tr>
+      <td><strong>Official SDKs</strong></td>
+      <td>C / C++ SDK (Static &amp; Dynamic) + Zero-Dep Rust Crate (<code>venium-sdk</code>)</td>
+      <td align="center"><img src="https://img.shields.io/badge/Supported-brightgreen?style=flat-square" /></td>
+      <td align="center"><img src="https://img.shields.io/badge/Supported-brightgreen?style=flat-square" /></td>
+    </tr>
+    <tr>
+      <td><strong>Project Config</strong></td>
+      <td>Declarative JSON <code>.configvnm</code> (<code>venium.config/v1</code>) + Native GUI &amp; CLI</td>
+      <td align="center"><img src="https://img.shields.io/badge/Supported-brightgreen?style=flat-square" /></td>
+      <td align="center"><img src="https://img.shields.io/badge/Supported-brightgreen?style=flat-square" /></td>
+    </tr>
+  </tbody>
+</table>
+
+---
+
+## 1. Hex-Rays 9.3 Decompiler (`F5`) Preview — Obsidian
+
+All screenshots below are captured directly from **IDA 9.3 Pro + Hex-Rays 9.3** on real native x64 binaries protected by Venium.
+
+<p align="center"><strong>Before (Native x64 C Pseudocode)</strong></p>
 <p align="center"><img src="./assets/previews/ida-f5-before.png" alt="Hex-Rays Before" width="760" /></p>
 
-<p align="center"><strong>After (Obsidian)</strong></p>
+<p align="center"><strong>After (Obsidian Virtualization — Decompiler Defeated)</strong></p>
 <p align="center"><img src="./assets/previews/ida-f5-after.png" alt="Hex-Rays After Obsidian" width="760" /></p>
 
 ---
 
-### 2. Obsidian Virtualization (Graph View & Randomized V-Core Entry)
+## 2. Obsidian Virtualization Preview (Graph View & Randomized V-Core Entry)
+
+Original function instructions are lifted into per-build randomized V-Core bytecode and replaced with a thin entry thunk jumping into a randomized section (e.g. `.nqcAF`) guarded by anti-disassembly traps.
 
 <p align="center"><strong>Before</strong></p>
 <p align="center"><img src="./assets/previews/ida-obsidian-before.png" alt="Obsidian Graph Before" width="820" /></p>
@@ -42,12 +106,14 @@ All screenshots below are captured directly from **IDA 9.3 Pro + Hex-Rays 9.3** 
 <p align="center"><strong>After (Function Body Erased -> V-Core Thunk)</strong></p>
 <p align="center"><img src="./assets/previews/ida-obsidian-after.png" alt="Obsidian Graph After" width="680" /></p>
 
-<p align="center"><strong>V-Core Entry Inside Randomized Section (<code>.nqcAF</code>) + Anti-Disassembly Traps</strong></p>
-<p align="center"><img src="./assets/previews/ida-obsidian-stub-after.png" alt="Obsidian V-Core Stub" width="880" /></p>
+<p align="center"><strong>V-Core Entry Inside Randomized Section (<code>.nqcAF</code>)</strong></p>
+<p align="center"><img src="./assets/previews/ida-obsidian-stub-after.png" alt="Obsidian V-Core Entry" width="880" /></p>
 
 ---
 
-### 3. Morph Instruction Mutation (Control-Flow & Dead-Register Noise)
+## 3. Morph Instruction Mutation Preview
+
+Mutates instruction streams, inserts dead-register noise, and splits basic blocks while maintaining near-native execution performance.
 
 <p align="center"><strong>Before</strong></p>
 <p align="center"><img src="./assets/previews/ida-morph-before.png" alt="Morph Before" width="820" /></p>
@@ -57,21 +123,35 @@ All screenshots below are captured directly from **IDA 9.3 Pro + Hex-Rays 9.3** 
 
 ---
 
-### 4. PE Section Randomization & Strict W^X (`0 RWX`, `0 DebugDir`)
+## 4. PE Section Randomization & Strict W^X (`0 RWX`, `0 DebugDir`)
+
+Every protected PE strips all debug directories, removes standard `.text`/`.rdata`/`.data` names using per-build randomized section names (`.random`), and enforces strict `W^X` (`0` RWX sections).
 
 <p align="center"><strong>Before (Standard MSVC PE)</strong></p>
 <p align="center"><img src="./assets/previews/ida-segments-before.png" alt="Segments Before" width="880" /></p>
 
-<p align="center"><strong>After (Venium Shielded PE — <code>.random</code> Sections, Strictly 0 RWX)</strong></p>
+<p align="center"><strong>After (Venium Shielded PE — <code>.random</code>, 0 RWX)</strong></p>
 <p align="center"><img src="./assets/previews/ida-segments-after.png" alt="Segments After" width="880" /></p>
 
 ---
 
-## Official SDKs (`C / C++` & `Rust`)
+## 5. Runtime Hardening & Anti-Emulation Matrix
 
-Public headers and the zero-dependency Rust crate are available in **[Venium2026/venium-sdk](https://github.com/Venium2026/venium-sdk)**.
+| Protection Layer | Mechanism |
+| :--- | :--- |
+| **CodeVault & Encrypted Payload** | Per-build authenticated encryption; original `.text` never exposed plaintext on disk |
+| **Authenticated String Vault** | Selected input & runtime strings encrypted with scoped reveal (`vn_str_reveal_a/w`) and automatic wipe |
+| **Anti-Emulator / Anti-VEH-Oracle** | Multi-layer environment & timing checks engineered against CPU emulators (Unicorn/QEMU) and VEH single-step oracles |
+| **Memory & File Integrity** | Runtime checksum verification detecting in-memory patches and on-disk tampering |
+| **Import & Resource Shielding** | Obfuscated dynamic API resolution and protected resource directories |
 
-### Rust Example
+---
+
+## 6. Official SDKs (`C / C++` & `Rust`)
+
+Public headers and the zero-dependency Rust crate are published in **[Venium2026/venium-sdk](https://github.com/Venium2026/venium-sdk)**.
+
+### Rust (`venium-sdk`)
 ```rust
 use venium_sdk::{vn_init_markers, vn_register_obsidian, is_shielded, verify_image};
 
@@ -89,7 +169,7 @@ fn main() {
 }
 ```
 
-### C / C++ Example
+### C / C++ (`venium.h`)
 ```cpp
 #include "venium.h"
 
@@ -105,12 +185,39 @@ int verify_token(const char *input) {
 
 ---
 
-## Configuration (`.configvnm`) & CLI
+## 7. Project Configuration (`.configvnm`) & CLI
+
+```json
+{
+  "schema": "venium.config/v1",
+  "target": {
+    "source": "MyApp.exe",
+    "output": "MyApp.vnm.exe"
+  },
+  "shield": {
+    "flags": "0x007F1740",
+    "policy_mask": 7,
+    "section": ".random",
+    "vm_count": 3
+  },
+  "targets": [
+    {
+      "symbol": "verify_token",
+      "address": "0x1400012A0",
+      "mode": "obsidian",
+      "enabled": true
+    }
+  ]
+}
+```
 
 ```powershell
 venium-cli.exe MyApp.exe.configvnm
 ```
 
-- Update metadata: [`version.json`](./version.json)
-- Release history: [`CHANGELOG.md`](./CHANGELOG.md)
-- Security policy: [`SECURITY.md`](./SECURITY.md)
+---
+
+## Latest Version & Updates
+
+- **v1.0.0 (2026-12-04)** — Initial release: Morph / V-Core / Obsidian protection tiers, Wave R4 anti-emulation hardening, native Rust GUI with Shield Pipeline, official C/C++ & Rust SDKs, and `.configvnm` v1 format.
+- Machine-readable update feed: [`version.json`](./version.json) · Full history: [`CHANGELOG.md`](./CHANGELOG.md) · Security: [`SECURITY.md`](./SECURITY.md)
