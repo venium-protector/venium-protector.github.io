@@ -5,6 +5,7 @@
   <p>
     <a href="https://venium-protector.github.io"><img src="https://img.shields.io/badge/Docs-venium-protector.github.io-111111?style=flat-square" alt="Website" /></a>
     <a href="https://github.com/venium-protector/venium-sdk"><img src="https://img.shields.io/badge/SDK-C%20%7C%20C%2B%2B%20%7C%20Rust-0f766e?style=flat-square" alt="SDK" /></a>
+    <a href="https://discord.gg/WHunyqKTQk"><img src="https://img.shields.io/badge/Discord-Join%20Updates-5865F2?style=flat-square" alt="Discord" /></a>
     <img src="https://img.shields.io/badge/Platform-Windows%20x86%20%7C%20x64-1f2937?style=flat-square" alt="Platform" />
     <img src="https://img.shields.io/badge/Output-Single--EXE%20%7C%200%20RWX-3730a3?style=flat-square" alt="Single-EXE" />
     <img src="https://img.shields.io/badge/Version-v1.1.0-065f46?style=flat-square" alt="Version" />
@@ -13,9 +14,9 @@
 
 ---
 
-## Documentation
+## Documentation & Updates
 
-Official website & interactive documentation: **[https://venium-protector.github.io](https://venium-protector.github.io)**
+Official website & interactive documentation: **[https://venium-protector.github.io](https://venium-protector.github.io)** · Official Discord (Announcements & Update Log): **[https://discord.gg/WHunyqKTQk](https://discord.gg/WHunyqKTQk)**
 
 ---
 
