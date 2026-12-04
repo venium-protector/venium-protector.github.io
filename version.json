@@ -3,6 +3,6 @@
   "latest": "1.0.0",
   "min_supported": "1.0.0",
   "released_utc": "2026-12-04T00:00:00Z",
-  "url": "https://venium2026.github.io",
+  "url": "https://venium-protector.github.io",
   "notes": "Initial Venium v1.0.0 release with Morph/V-Core/Obsidian tiers, native Rust GUI, C/C++ & Rust SDK, and .configvnm v1."
 }
