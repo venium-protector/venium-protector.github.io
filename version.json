@@ -1,8 +1,8 @@
 {
-  "latest": "1.2.0",
-  "min_supported": "1.2.0",
+  "latest": "1.2.1",
+  "min_supported": "1.2.1",
   "url": "https://venium-protector.github.io",
-  "notes": "Venium v1.2.0",
-  "published_utc": 1796487832,
-  "sig": "a138d855d3ff6785af4e1ad39be7f886f8d628e74ef6309ffa36649f341e99879adf068892c149e8ad4327b9995a12a789d3818d0a7193c527cdebe87403c402"
+  "notes": "Venium v1.2.1",
+  "published_utc": 1796531474,
+  "sig": "ff5b471bf6e3e6f4b043c8bba9980054d81967223210ec3e0b74a03192be474abbb06778266290bb5467303631347824320229102e009ff992cbac6cb0597c04"
 }
